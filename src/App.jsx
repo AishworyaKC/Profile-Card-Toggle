@@ -30,7 +30,7 @@ const App = () => {
   ];
   return (
     <div>
-      <div className="flex gap-6 flex-wrap">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         {profiles.map((item) => (
           <ProfileCard
             key={item.id}

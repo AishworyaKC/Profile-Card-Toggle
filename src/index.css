@@ -15,11 +15,11 @@ body {
 .card {
   perspective: 1000px;
   .inner {
-    @apply relative w-[300px] h-[400px] transition duration-500;
+    @apply relative w-full max-w-[350px] h-[400px] transition duration-500;
     transform-style: preserve-3d;
   }
   .flipped {
-    @apply rotate-y-180;
+    transform: rotateY(180deg);
   }
   .front,
   .back {
@@ -45,6 +45,7 @@ body {
   }
 
   .back {
-    @apply bg-primaryGreen text-white flex items-center justify-center p-4 rotate-y-180;
+    @apply bg-primaryGreen text-white flex items-center justify-center p-4;
+    transform: rotateY(180deg);
   }
 }
