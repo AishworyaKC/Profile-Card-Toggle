@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Outfit", sans-serif;
+  --color-primaryGreen: #1da077;
+  --color-textBlack: #2b2b2b;
+  --color-textgray: #6b7280;
+}
+
+body {
+  @apply font-body text-textgray;
+}
+
+.card {
+  perspective: 1000px;
+  .inner {
+    @apply relative w-[300px] h-[400px] transition duration-500;
+    transform-style: preserve-3d;
+  }
+  .flipped {
+    @apply rotate-y-180;
+  }
+  .front,
+  .back {
+    @apply absolute w-full h-full rounded-2xl overflow-hidden shadow-lg;
+    backface-visibility: hidden;
+  }
+
+  .card-content {
+    @apply p-4 text-center shadow-md;
+    h2 {
+      @apply text-textBlack font-heading font-bold text-lg;
+    }
+    p {
+      @apply text-sm;
+    }
+  }
+
+  .front {
+    @apply bg-white flex flex-col;
+    img {
+      @apply w-full h-[70%] object-cover;
+    }
+  }
+
+  .back {
+    @apply bg-primaryGreen text-white flex items-center justify-center p-4 rotate-y-180;
+  }
+}
